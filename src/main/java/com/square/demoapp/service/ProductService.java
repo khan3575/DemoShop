@@ -34,7 +34,7 @@ public class ProductService {
         return productRepository.findAll().stream().map(this::toResponse).toList();
     }
 
-    @Transactional()
+    @Transactional
     public void deleteProduct(Long id)
     {
         if(productRepository.existsById(id))
@@ -46,7 +46,7 @@ public class ProductService {
         }
     }
 
-    @Transactional()
+    @Transactional
     public ProductResponse updateProduct(Long id, ProductRequest productRequest) {
         Product product = productRepository.findById(id).orElseThrow(() -> new RuntimeException("Product not found with id " + id));
         product.setName(productRequest.name());
