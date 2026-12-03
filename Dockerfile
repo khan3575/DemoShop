@@ -7,16 +7,20 @@ WORKDIR /
 # COPY gradle/ gradle
 # COPY build.gradle build.gradle
 # COPY settings.gradle settings.gra
-COPY . ./
 
+#copy does checksum for changes so any tiny changes forces it to invalidate the cache and recompile a file thats why only take the necessary things
+
+#COPY . ./
+COPY gradle/ gradle
+COPY gradlew build.gradle settings.gradle ./
+
+RUN chmod +x gradlew && ./gradlew dependencies --no-daemon
+# here it tells gradlew to get dependencies not present
+
+COPY src ./src
+RUN  ./gradlew bootJar -x test --no-daemon
 
 # copying might remove execute file permission thay why chmod +x  and -x test mean no tests and --no-deamon mean no background process for the gradle
-
-
-RUN chmod   +x gradlew && ./gradlew bootJar -x test --no-daemon
-
-
-
 
 
 ENTRYPOINT ["java" , "-jar", "/build/libs/DemoApp-0.0.1-SNAPSHOT.jar"]
