@@ -1,5 +1,5 @@
 FROM eclipse-temurin:21
-WORKDIR /
+WORKDIR /app
 # first error hocche jar build korte parlam na . reason hocche inital java the gradle nai. and ai container a amar source code o nia.. to gradle ba source code oi theke asbe??
 #solution ai gula nia asbo
 # COPY . ./ korle o project run korbe
@@ -9,10 +9,10 @@ WORKDIR /
 # COPY settings.gradle settings.gra
 
 #copy does checksum for changes so any tiny changes forces it to invalidate the cache and recompile a file thats why only take the necessary things
-RUN mkdir -p /data
+RUN mkdir -p /app/data
 
 #COPY . ./
-COPY gradle/ gradle
+COPY gradle/ gradle/
 COPY gradlew build.gradle settings.gradle ./
 
 RUN chmod +x gradlew && ./gradlew dependencies --no-daemon
