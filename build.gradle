@@ -6,7 +6,7 @@ plugins {
 
 group = 'com.square'
 version = '0.0.1-SNAPSHOT'
-description = 'DemoApp'
+description = 'DemoShop'
 
 java {
     toolchain {
