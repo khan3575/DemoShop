@@ -9,6 +9,7 @@ WORKDIR /
 # COPY settings.gradle settings.gra
 
 #copy does checksum for changes so any tiny changes forces it to invalidate the cache and recompile a file thats why only take the necessary things
+RUN mkdir -p /data
 
 #COPY . ./
 COPY gradle/ gradle
