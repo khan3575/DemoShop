@@ -38,7 +38,7 @@ COPY gradle/ gradle/
 COPY gradlew build.gradle settings.gradle ./
 RUN chmod +x gradlew && ./gradlew dependencies --no-daemon
 COPY src ./src
-RUN ./gradlew bootJar -X test --no-daemon
+RUN ./gradlew bootJar -x test --no-daemon
 
 # as Builder gets deleted when the jdk's work is finished
 
